@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { McpDocs } from "@/components/mcp-docs";
 import { ReadingFrame, SITE } from "@/components/reading-views";
+import { socialCard } from "../../lib/social-card";
 import { TOOLS } from "@/lib/mcp-tools";
 
 const title = "MCP API";
@@ -11,8 +12,8 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/mcp" },
-  openGraph: { type: "website", url: `${SITE}/mcp`, title, description, siteName: "Reading Shelf" },
-  twitter: { card: "summary", title, description },
+  openGraph: { type: "website", url: `${SITE}/mcp`, title, description, siteName: "Reading Shelf", ...socialCard(SITE).openGraph },
+  twitter: { ...socialCard(SITE).twitter, title, description },
 };
 
 export default function McpPage() {

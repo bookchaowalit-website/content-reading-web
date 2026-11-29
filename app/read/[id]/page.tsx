@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ItemView, SITE } from "@/components/reading-views";
+import { socialCard } from "../../../lib/social-card";
 import { ITEMS } from "@/lib/reading";
 
 type Search = { q?: string | string[]; type?: string | string[] };
@@ -25,8 +26,8 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     title: item.title,
     description,
     alternates: { canonical: `/read/${item.id}` },
-    openGraph: { type: "article", url, title: item.title, description, siteName: "Reading Shelf" },
-    twitter: { card: "summary", title: item.title, description },
+    openGraph: { type: "article", url, title: item.title, description, siteName: "Reading Shelf", ...socialCard(SITE).openGraph },
+    twitter: { ...socialCard(SITE).twitter, title: item.title, description },
   };
 }
 

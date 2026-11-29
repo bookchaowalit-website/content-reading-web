@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { SITE } from "@/components/reading-views";
 import "./globals.css";
+import { socialCard } from "../lib/social-card";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 const title = "Reading Shelf — Chaowalit Greepoke";
 const description = "A small shelf of books and essays in progress, each with one margin note.";
+
+const SOCIAL_CARD = socialCard(SITE);
 
 export const metadata: Metadata = {
   title: { default: title, template: "%s — Reading Shelf" },
@@ -16,8 +19,8 @@ export const metadata: Metadata = {
   creator: "Chaowalit Greepoke (Book)",
   metadataBase: new URL(SITE),
   alternates: { canonical: "/" },
-  openGraph: { type: "website", url: SITE, title, description, siteName: "Reading Shelf" },
-  twitter: { card: "summary", title, description },
+  openGraph: { type: "website", url: SITE, title, description, siteName: "Reading Shelf", ...SOCIAL_CARD.openGraph },
+  twitter: SOCIAL_CARD.twitter,
   robots: { index: true, follow: true },
 };
 
