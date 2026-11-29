@@ -3,7 +3,7 @@
 A small reading shelf: four authored books and essays you can search (title, summary, category) and filter by
 Book or Essay, with one item open at a time. Sample data only, kept in the code.
 
-Live: https://reading.bookchaowalit.com (deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`).
+Live: https://reading.bookchaowalit.com (deployed by Vercel Git on push to `main`, see `PRODUCT.md`).
 
 ## What it does not do
 
